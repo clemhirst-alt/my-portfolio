@@ -3,96 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clem Hirst | Professional Portfolio & Archive</title>
+    <title>Clem Hirst | Archive & Portfolio</title>
+    <!-- Google Fonts to replicate Broadsheet Serif and Headline weights -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --paper-white: #ffffff;
+            --ink-black: #111111;
+            --telegraph-grey: #4a4a4a;
+            --rule-thick: 4px;
+            --rule-thin: 1px;
+            --font-masthead: 'Cinzel', serif; /* Simulates the strong structural text branding */
+            --font-headline: 'Fraunces', Georgia, serif; /* Deep, sharp news serif */
+            --font-body: 'PT Serif', Georgia, serif; /* Clean, tight broadsheet body font */
+        }
+
         body {
-            font-family: "Courier New", Courier, monospace;
-            background-color: #fafafa;
-            color: #111;
+            font-family: var(--font-body);
+            background-color: #fcfcfc;
+            color: var(--ink-black);
             margin: 0;
             padding: 40px 20px;
-            line-height: 1.6;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
         }
+
         .container {
-            max-width: 850px;
+            max-width: 900px;
             margin: 0 auto;
-            background: #ffffff;
+            background: var(--paper-white);
             padding: 40px;
-            border: 1px solid #ddd;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
         }
+
+        /* The Telegraph Signature Masthead Structure */
         header {
-            border-bottom: 3px double #111;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
             text-align: center;
+            margin-bottom: 40px;
         }
-        h1 {
-            font-size: 2.5em;
+
+        .masthead-top-meta {
+            font-family: var(--font-body);
+            font-size: 0.8em;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin: 0 0 10px 0;
+            color: var(--telegraph-grey);
+            margin-bottom: 10px;
         }
-        .subtitle {
-            font-style: italic;
-            font-size: 1.1em;
-            color: #555;
-            margin: 0;
-        }
-        h2 {
-            font-size: 1.3em;
+
+        header h1 {
+            font-family: var(--font-masthead);
+            font-size: 3.5em;
+            font-weight: 700;
             text-transform: uppercase;
-            border-bottom: 1px solid #111;
-            padding-bottom: 5px;
-            margin-top: 40px;
-            margin-bottom: 20px;
+            letter-spacing: 4px;
+            margin: 0;
+            padding: 10px 0;
+            border-top: var(--rule-thick) solid var(--ink-black);
+            border-bottom: var(--rule-thin) solid var(--ink-black);
+            line-height: 1.1;
+        }
+
+        .masthead-bottom-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            text-transform: uppercase;
             letter-spacing: 1px;
+            padding: 8px 10px;
+            border-bottom: var(--rule-thick) solid var(--ink-black);
+            margin-top: 2px;
+            color: var(--ink-black);
+            font-weight: 700;
         }
-        .section-desc {
-            font-style: italic;
-            color: #666;
+
+        /* Section Headlines */
+        h2 {
+            font-family: var(--font-headline);
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-top: 45px;
             margin-bottom: 20px;
+            border-bottom: 2px solid var(--ink-black);
+            padding-bottom: 4px;
+            letter-spacing: -0.5px;
         }
+
+        p {
+            font-size: 1.05em;
+            margin: 0 0 15px 0;
+            text-align: justify;
+        }
+
+        /* Broadsheet Layout Columns for CV Content */
         .item {
             margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #eee;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
         }
+        
         .item:last-child {
             border-bottom: none;
         }
+
+        .item-header-row {
+            margin-bottom: 6px;
+        }
+
         .item-title {
-            font-weight: bold;
-            font-size: 1.1em;
-            margin: 0 0 5px 0;
-        }
-        .item-title a {
-            color: #111;
-            text-decoration: underline;
-        }
-        .item-title a:hover {
-            color: #555;
-        }
-        .meta {
-            font-size: 0.85em;
-            color: #777;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        .skills-list {
+            font-family: var(--font-headline);
+            font-weight: 700;
+            font-size: 1.35em;
             margin: 0;
-            padding-left: 20px;
+            line-height: 1.2;
         }
-        .skills-list li {
-            margin-bottom: 8px;
+
+        .item-title a {
+            color: var(--ink-black);
+            text-decoration: none;
+            box-shadow: inset 0 -1px 0 var(--ink-black);
         }
+
+        .item-title a:hover {
+            color: #333;
+            box-shadow: none;
+        }
+
+        .meta-group {
+            font-size: 0.85em;
+            color: var(--telegraph-grey);
+            font-style: italic;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        .meta-date {
+            color: #8c0000; /* Subtle editorial red print stamp */
+            font-style: normal;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+
+        .item p {
+            margin-top: 8px;
+            font-size: 0.98em;
+            color: #222;
+        }
+
+        /* Grid for Competencies matching a bottom-page briefs layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 0;
+            list-style: none;
+        }
+
+        @media (min-width: 600px) {
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .skills-grid li {
+            border-left: 3px solid var(--ink-black);
+            padding-left: 15px;
+            font-size: 0.95em;
+            background: #fafafa;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-right: 10px;
+        }
+
+        .skills-grid strong {
+            display: block;
+            font-family: var(--font-headline);
+            font-size: 1.1em;
+            margin-bottom: 4px;
+            color: var(--ink-black);
+        }
+
         footer {
-            margin-top: 5px;
+            margin-top: 60px;
             padding-top: 20px;
             font-size: 0.8em;
             text-align: center;
-            color: #777;
-            border-top: 1px solid #ddd;
+            color: var(--telegraph-grey);
+            border-top: 1px solid var(--ink-black);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
     </style>
 </head>
@@ -100,8 +202,13 @@
 
 <div class="container">
     <header>
-        <h1>Clem Hirst</h1>
-        <p class="subtitle">Classics Graduate, University of St Andrews | Researcher & Journalist</p>
+        <div class="masthead-top-meta">Portfolio & Academic Archive</div>
+        <h1>The Telegraph Style</h1>
+        <div class="masthead-bottom-meta">
+            <span>Clem Hirst Portfolio</span>
+            <span>London / St Andrews</span>
+            <span>Edition 2026</span>
+        </div>
     </header>
 
     <section id="biography">
@@ -113,49 +220,64 @@
 
     <section id="education">
         <h2>Education & Credentials</h2>
+        
         <div class="item">
-            <h3 class="item-title">University of St Andrews</h3>
-            <div class="meta">MA (Hons) in Classics | Sept 2022 – June 2026</div>
+            <div class="item-header-row">
+                <h3 class="item-title">University of St Andrews</h3>
+            </div>
+            <div class="meta-group">MA (Hons) in Classics <span class="meta-date">&bull; Sept 2022 – June 2026</span></div>
             <p>Rigorous training in linguistic analysis, classical history, philosophical ethics, and primary source evaluation.</p>
         </div>
+
         <div class="item">
-            <h3 class="item-title">Advanced Academic Examinations</h3>
-            <div class="meta">Ampleforth College | 2016 – 2021</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Advanced Academic Examinations</h3>
+            </div>
+            <div class="meta-group">Ampleforth College <span class="meta-date">&bull; 2016 – 2021</span></div>
             <p>Achieved top tier execution across demanding analytical disciplines: Latin (A*), Greek (A*), and Mathematics (A*).</p>
         </div>
     </section>
 
     <section id="the-saint">
         <h2>Essays & Journalism for <em>The Saint</em></h2>
-        <p class="section-desc">Selected cultural analysis and commentary published in the independent student newspaper.</p>
 
         <div class="item">
-            <h3 class="item-title"><a href="https://www.thesaintnewspaper.co.uk/post/where-are-the-big-businesses" target="_blank">Where Are the Big Businesses?</a></h3>
-            <div class="meta">Published: November 14, 2024</div>
+            <div class="item-header-row">
+                <h3 class="item-title"><a href="https://www.thesaintnewspaper.co.uk/post/where-are-the-big-businesses" target="_blank">Where Are the Big Businesses?</a></h3>
+            </div>
+            <div class="meta-group">Cultural Commentary <span class="meta-date">&bull; Nov 14, 2024</span></div>
             <p>A satirical critique targeting the anti-commercial, traditionalist aesthetic of St Andrews' storefront layout, advocating tongue-in-cheek for rapid corporate modernization.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title"><a href="https://www.thesaintnewspaper.co.uk/post/you-re-not-a-big-deal" target="_blank">You're Not A Big Deal</a></h3>
-            <div class="meta">Published: October 17, 2024</div>
+            <div class="item-header-row">
+                <h3 class="item-title"><a href="https://www.thesaintnewspaper.co.uk/post/you-re-not-a-big-deal" target="_blank">You're Not A Big Deal</a></h3>
+            </div>
+            <div class="meta-group">Editorial Analysis <span class="meta-date">&bull; Oct 17, 2024</span></div>
             <p>A sharp editorial analysis examining the distinct subcultures, high-priced philanthropic events, and structural echo chambers native to local student social cliques.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">It's A Dog-Eat-Dog World</h3>
-            <div class="meta">Editorial & Cultural Commentary</div>
+            <div class="item-header-row">
+                <h3 class="item-title">It's A Dog-Eat-Dog World</h3>
+            </div>
+            <div class="meta-group">Editorial Commentary <span class="meta-date">&bull; Archive Print Run</span></div>
             <p>A critical piece unpacking modern competition models, individual ambition dynamics, and ruthless structural social frameworks.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">Your Life Isn't A Lifestyle</h3>
-            <div class="meta">Cultural Review Essay</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Your Life Isn't A Lifestyle</h3>
+            </div>
+            <div class="meta-group">Cultural Review <span class="meta-date">&bull; Archive Print Run</span></div>
             <p>An exploration of aesthetic performativity, curated public identities, and moving beyond superficial representations in media and real life.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">Winter Is Finally Here</h3>
-            <div class="meta">Seasonal Commentary</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Winter Is Finally Here</h3>
+            </div>
+            <div class="meta-group">Seasonal Commentary <span class="meta-date">&bull; Archive Print Run</span></div>
             <p>An atmospheric, reflective essay detailing the intersection of stark Scottish winter terms and the inherent rhythms of remote student lifestyle.</p>
         </div>
     </section>
@@ -164,48 +286,70 @@
         <h2>Professional Experience</h2>
         
         <div class="item">
-            <h3 class="item-title">Health Diplomats LTD</h3>
-            <div class="meta">Research & Academic Intern | Sept – Dec (2024 & 2025)</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Research & Academic Intern</h3>
+            </div>
+            <div class="meta-group">Health Diplomats LTD <span class="meta-date">&bull; Sept – Dec (2024 & 2025)</span></div>
             <p>Co-authored international public health frameworks, managed qualitative data sets, and engaged with global health initiatives at international research conferences.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">Zebra Square</h3>
-            <div class="meta">Market Research Assistant | July 2021 – Jan 2023</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Market Research Assistant</h3>
+            </div>
+            <div class="meta-group">Zebra Square <span class="meta-date">&bull; July 2021 – Jan 2023</span></div>
             <p>Executed market trends analysis, compiled consumer sentiment datasets, and assisted in building comprehensive qualitative reports for corporate review.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">Splendid Staffing Agency</h3>
-            <div class="meta">Hospitality Assistant | Sept 2023 – Present</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Hospitality Assistant</h3>
+            </div>
+            <div class="meta-group">Splendid Staffing Agency <span class="meta-date">&bull; Sept 2023 – Present</span></div>
             <p>Managing high-intensity hospitality logistics, public-facing service execution, and adaptive problem-solving within fast-paced environments.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">Stockeld Park</h3>
-            <div class="meta">Front of House Staff | June 2023 – Aug 2023</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Front of House Staff</h3>
+            </div>
+            <div class="meta-group">Stockeld Park <span class="meta-date">&bull; June – Aug 2023</span></div>
             <p>Coordinated public operations, visitor engagement, and direct client relations under tight operational constraints during peak seasons.</p>
         </div>
 
         <div class="item">
-            <h3 class="item-title">The Scotts Arms Pub</h3>
-            <div class="meta">Hospitality Assistant | May 2019 – Aug 2019</div>
+            <div class="item-header-row">
+                <h3 class="item-title">Hospitality Assistant</h3>
+            </div>
+            <div class="meta-group">The Scotts Arms Pub <span class="meta-date">&bull; May – Aug 2019</span></div>
             <p>Handled high-volume customer relations, teamwork logistics, and floor communications in a fast-paced environment.</p>
         </div>
     </section>
 
     <section id="skills">
         <h2>Core Competencies & Interests</h2>
-        <ul class="skills-list">
-            <li><strong>Linguistic Capacity:</strong> Conversational proficiency in Italian, reinforced by three months of full language immersion living in Rome.</li>
-            <li><strong>Diverse Communication:</strong> Documented proficiency in Makaton Sign Language, demonstrating advanced accessible communication tools.</li>
-            <li><strong>Logical Reasoning & Strategy:</strong> Deep analytical problem solving, highlighted by solving cryptic crosswords and playing competitive strategy chess (1700 Elo rated).</li>
-            <li><strong>Creative Production:</strong> Co-wrote and directed independent short film work at university, managing collaborative scripts, casting, and visual storyboarding.</li>
+        <ul class="skills-grid">
+            <li>
+                <strong>Linguistic Capacity</strong>
+                Conversational proficiency in Italian, reinforced by three months of full language immersion living in Rome.
+            </li>
+            <li>
+                <strong>Diverse Communication</strong>
+                Documented proficiency in Makaton Sign Language, demonstrating advanced accessible communication tools.
+            </li>
+            <li>
+                <strong>Logical Reasoning & Strategy</strong>
+                Deep analytical problem solving, highlighted by solving cryptic crosswords and playing competitive strategy chess (1700 Elo rated).
+            </li>
+            <li>
+                <strong>Creative Production</strong>
+                Co-wrote and directed independent short film work at university, managing collaborative scripts, casting, and visual storyboarding.
+            </li>
         </ul>
     </section>
 
     <footer>
-        <p>&copy; 2026 Clem Hirst. All Rights Reserved. Hosted via GitHub Pages.</p>
+        <p>&copy; 2026 Clem Hirst. Published via GitHub Pages.</p>
     </footer>
 </div>
 
